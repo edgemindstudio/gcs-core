@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GenCyberSynth Evaluation Summary (lite, Phase-1)",
+  "type": "object",
+  "required": ["timestamp", "model", "run_id", "metrics", "counts", "source_path"],
+  "properties": {
+    "timestamp": { "type": "string" },
+    "run_id": { "type": "string" },
+    "model": { "type": "string" },
+    "config_used": { "type": "boolean" },
+
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "_warnings": { "type": "array", "items": { "type": "string" } },
+        "cfid": { "type": ["number","null"] },
+        "kid": { "type": ["number","null"] },
+        "gen_precision": { "type": ["number","null"] },
+        "gen_recall": { "type": ["number","null"] },
+        "ms_ssim": { "type": ["number","null"] },
+        "downstream": {
+          "type": "object",
+          "properties": {
+            "macro_f1": { "type": ["number","null"] },
+            "macro_auprc": { "type": ["number","null"] },
+            "balanced_acc": { "type": ["number","null"] }
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": ["ms_ssim"],
+      "additionalProperties": true
+    },
+
+    "counts": {
+      "type": "object",
+      "required": ["num_real", "num_fake"],
+      "properties": {
+        "num_real": { "type": "integer" },
+        "num_fake": { "type": "integer" }
+      },
+      "additionalProperties": true
+    },
+
+    "manifest_path": { "type": ["string","null"] },
+    "source_path": { "type": "string" },
+
+    "seed": { "type": ["integer","null"] },
+    "real_train_dir": { "type": ["string","null"] },
+    "val_dir": { "type": ["string","null"] },
+    "test_dir": { "type": ["string","null"] },
+    "synth_dir": { "type": ["string","null"] },
+    "fid_cap_per_class": { "type": ["integer","null"] }
+  },
+  "additionalProperties": true
+}
