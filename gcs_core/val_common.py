@@ -629,3 +629,4 @@ def write_summary_with_gcs_core(
         f.write(json.dumps(record, separators=(",", ":")) + "\n")
 
     return record
+
